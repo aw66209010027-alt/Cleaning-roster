@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>เวรทำความสะอาด</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css?v=20260723-27" />
+  </head>
+  <body>
+    <section class="login-screen" id="loginScreen" aria-labelledby="loginTitle">
+      <div class="login-card">
+        <p class="eyebrow">Cleaning roster</p>
+        <h1 id="loginTitle">เข้าสู่ระบบเวรทำความสะอาด</h1>
+
+        <form class="login-form" id="loginForm">
+          <div class="field-group">
+            <label for="emailInput">อีเมล</label>
+            <input id="emailInput" name="email" type="email" autocomplete="username" required />
+          </div>
+          <div class="field-group">
+            <label for="passwordInput">รหัสผ่าน</label>
+            <input id="passwordInput" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <p class="form-error" id="loginError" role="alert"></p>
+          <button class="button primary full-width" type="submit">เข้าสู่ระบบ</button>
+        </form>
+
+        <button
+          class="forgot-password-button"
+          id="forgotPasswordButton"
+          type="button"
+          aria-controls="demoAccounts"
+          aria-expanded="false"
+        >
+          ลืมรหัสผ่าน
+        </button>
+
+        <div class="demo-accounts" id="demoAccounts" aria-label="ผู้ใช้ทั้งหมด" hidden>
+          <span class="demo-heading">ผู้ใช้ทั้งหมด</span>
+          <button class="demo-account" type="button" data-demo-email="teacher@cleaning.test" data-demo-password="teacher123">
+            <strong>ครูอรทัย</strong>
+            <span>teacher@cleaning.test</span>
+            <small>teacher123</small>
+          </button>
+          <button class="demo-account" type="button" data-demo-email="teacher2@cleaning.test" data-demo-password="teacher456">
+            <strong>ครูสมชาย</strong>
+            <span>teacher2@cleaning.test</span>
+            <small>teacher456</small>
+          </button>
+          <button class="demo-account" type="button" data-demo-email="student@cleaning.test" data-demo-password="student123">
+            <strong>ธนกฤต</strong>
+            <span>student@cleaning.test</span>
+            <small>student123 · ปวช.1</small>
+          </button>
+          <button class="demo-account" type="button" data-demo-email="student2@cleaning.test" data-demo-password="student234">
+            <strong>กัญญารัตน์</strong>
+            <span>student2@cleaning.test</span>
+            <small>student234 · ปวช.2</small>
+          </button>
+          <button class="demo-account" type="button" data-demo-email="student3@cleaning.test" data-demo-password="student345">
+            <strong>ปิยวัฒน์</strong>
+            <span>student3@cleaning.test</span>
+            <small>student345 · ปวช.3</small>
+          </button>
+          <button class="demo-account" type="button" data-demo-email="student4@cleaning.test" data-demo-password="student456">
+            <strong>ศิรินภา</strong>
+            <span>student4@cleaning.test</span>
+            <small>student456 · ปวส.1</small>
+          </button>
+          <button class="demo-account" type="button" data-demo-email="student5@cleaning.test" data-demo-password="student567">
+            <strong>ณัฐวุฒิ</strong>
+            <span>student5@cleaning.test</span>
+            <small>student567 · ปวส.2</small>
+          </button>
+          <button class="demo-account" type="button" data-demo-email="student6@cleaning.test" data-demo-password="student678">
+            <strong>วรัญญา</strong>
+            <span>student6@cleaning.test</span>
+            <small>student678 · ปวส.2</small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="app-shell" id="appShell" hidden>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Cleaning roster</p>
+          <h1>เวรทำความสะอาด</h1>
+        </div>
+        <div class="topbar-actions" aria-label="คำสั่งตารางเวร">
+          <div class="user-panel" id="userPanel">
+            <span class="role-pill" id="roleBadge">-</span>
+            <span class="user-name" id="currentUserName">-</span>
+            <button class="button secondary compact" id="profileButton" type="button">โปรไฟล์</button>
+            <button class="button secondary compact" id="logoutButton" type="button">ออก</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="settings-panel" aria-labelledby="settingsTitle">
+          <div class="panel-heading">
+            <h2 id="settingsTitle">ตั้งค่าเวร</h2>
+            <button class="text-button" id="resetButton" type="button">ล้างข้อมูล</button>
+          </div>
+          <p class="role-notice" id="roleNotice"></p>
+
+          <form id="settingsForm" class="settings-form">
+            <div class="field-group">
+              <label for="peopleInput">ห้อง</label>
+              <textarea id="peopleInput" name="people" rows="7" spellcheck="false"></textarea>
+            </div>
+
+            <div class="field-group">
+              <label for="areasInput">พื้นที่</label>
+              <textarea id="areasInput" name="areas" rows="5" spellcheck="false"></textarea>
+            </div>
+
+            <div class="split-fields">
+              <div class="field-group">
+                <label for="startDateInput">เริ่มวันที่</label>
+                <input id="startDateInput" name="startDate" type="date" />
+              </div>
+              <div class="field-group">
+                <label for="weeksInput">จำนวนสัปดาห์</label>
+                <input id="weeksInput" name="weeks" type="number" min="1" max="18" step="1" />
+              </div>
+            </div>
+
+            <p class="form-error" id="formError" role="alert"></p>
+            <button class="button primary full-width" type="submit">สร้างตาราง</button>
+          </form>
+        </aside>
+
+        <section class="schedule-panel" aria-labelledby="scheduleTitle">
+          <div class="schedule-header">
+            <div>
+              <h2 id="scheduleTitle">ตารางเวร</h2>
+              <p id="dateRangeLabel" class="muted-line"></p>
+            </div>
+            <div class="schedule-tools">
+              <label class="filter-field" for="weekFilterSelect">
+                <span>สัปดาห์ที่ดู</span>
+                <select id="weekFilterSelect"></select>
+              </label>
+              <label class="filter-field" for="dayFilterSelect">
+                <span>วันที่ดู</span>
+                <select id="dayFilterSelect"></select>
+              </label>
+              <label class="search-field" for="searchInput">
+                <span>ค้นหา</span>
+                <input id="searchInput" type="search" autocomplete="off" placeholder="เช่น ปวส.1, ครูอรทัย, ไม่สะอาด" />
+              </label>
+              <label class="toggle-field">
+                <input id="hideDoneInput" type="checkbox" />
+                <span>ซ่อนที่สะอาดแล้ว</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="today-strip" id="todayStrip" role="status"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">วันที่</th>
+                  <th scope="col">วัน</th>
+                  <th scope="col">พื้นที่</th>
+                  <th scope="col">ห้อง</th>
+                  <th scope="col">รายงานนักเรียน</th>
+                  <th scope="col">ผู้มอบหมาย</th>
+                  <th scope="col">ผลตรวจ</th>
+                  <th scope="col">หมายเหตุครู</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleBody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <h3>ไม่พบรายการ</h3>
+            <p>ปรับคำค้นหาหรือแสดงรายการที่สะอาดแล้วอีกครั้ง</p>
+          </div>
+
+          <section class="workload-panel" aria-labelledby="workloadTitle">
+            <h2 id="workloadTitle">ภาระงานรายห้อง</h2>
+            <div id="workloadList" class="workload-list"></div>
+          </section>
+        </section>
+
+        <section class="profile-view" id="profileView" aria-labelledby="profileTitle" hidden>
+          <div class="profile-view-header">
+            <div>
+              <h2 id="profileTitle">โปรไฟล์ผู้ใช้</h2>
+              <p class="muted-line">ครูใช้ชื่อนี้เป็นผู้มอบหมาย และนักศึกษาใช้ชื่อนี้เป็นผู้ส่งรายงาน</p>
+            </div>
+            <button class="button secondary" id="backFromProfileButton" type="button">กลับตารางเวร</button>
+          </div>
+
+          <div class="profile-grid">
+            <form class="profile-card profile-form" id="profileForm">
+              <div class="field-group">
+                <label for="profileNameInput">ชื่อโปรไฟล์</label>
+                <input id="profileNameInput" name="displayName" type="text" autocomplete="name" required />
+              </div>
+              <div class="field-group">
+                <label for="profileTitleInput">ตำแหน่ง</label>
+                <input id="profileTitleInput" name="title" type="text" autocomplete="organization-title" />
+              </div>
+              <div class="field-group">
+                <label for="profileEmailInput">อีเมลติดต่อ</label>
+                <input id="profileEmailInput" name="contactEmail" type="email" autocomplete="email" />
+              </div>
+              <p class="form-success" id="profileFeedback" role="status"></p>
+              <button class="button primary" type="submit">บันทึกโปรไฟล์</button>
+            </form>
+
+            <section class="profile-card profile-preview" aria-labelledby="profilePreviewTitle">
+              <span class="profile-avatar" id="profileAvatar">ค</span>
+              <div>
+                <h3 id="profilePreviewTitle">ตัวอย่างชื่อที่ระบบนำไปใช้</h3>
+                <p class="profile-preview-name" id="profilePreviewName">-</p>
+                <p class="profile-preview-meta" id="profilePreviewMeta">-</p>
+                <dl class="profile-details">
+                  <div>
+                    <dt>บัญชีเข้าสู่ระบบ</dt>
+                    <dd id="profileAccountEmail">-</dd>
+                  </div>
+                  <div>
+                    <dt>บทบาท</dt>
+                    <dd id="profileRoleLabel">-</dd>
+                  </div>
+                </dl>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="summary-view" id="summaryView" aria-labelledby="summaryTitle" hidden>
+          <div class="summary-view-header">
+            <div>
+              <h2 id="summaryTitle">สรุประบบ</h2>
+              <p class="muted-line">ระบบนี้แบ่งการทำงานเป็น 3 ส่วนหลัก พร้อมบอกจุดที่ควรไปแก้ในไฟล์</p>
+            </div>
+            <button class="button secondary" id="backToScheduleButton" type="button">กลับตารางเวร</button>
+          </div>
+
+          <div class="summary-edit-guide" aria-label="หลักการแก้ไขระบบ">
+            <strong>จำง่ายๆ</strong>
+            <span><code>index.html</code> ใช้แก้ข้อความและโครงหน้า</span>
+            <span><code>app.js</code> ใช้แก้ข้อมูล กติกา และการทำงาน</span>
+            <span><code>styles.css</code> ใช้แก้สี ระยะห่าง ขนาด และหน้าตา</span>
+          </div>
+
+          <div class="system-summary-grid" aria-label="สรุปส่วนของระบบ">
+            <article class="system-summary-card">
+              <div class="system-card-heading">
+                <span class="system-step">ส่วนที่ 1</span>
+                <div>
+                  <h3>ระบบล็อกอิน</h3>
+                  <p>ใช้แยกสิทธิ์ระหว่างครูกับนักศึกษา ก่อนเข้าใช้งานตารางเวร</p>
+                </div>
+              </div>
+
+              <div class="system-detail-grid">
+                <section>
+                  <h4>มีอะไรบ้าง</h4>
+                  <ul>
+                    <li>มีหน้าเข้าสู่ระบบก่อนเข้าตารางเวร</li>
+                    <li>มีบัญชีทดลองครู 2 คน คือ ครูอรทัย ใจดี และครูสมชาย ศรีสุข</li>
+                    <li>มีบัญชีทดลองนักศึกษา 6 คน เช่น ธนกฤต แสงทอง, กัญญารัตน์ มั่นคง, ปิยวัฒน์ รุ่งเรือง, ศิรินภา ใจกล้า, ณัฐวุฒิ พรมมา และวรัญญา ทองดี</li>
+                    <li>บัญชีนักศึกษาแต่ละคนมีห้องประจำตัว เช่น ปวช.1, ปวช.2, ปวช.3, ปวส.1 หรือ ปวส.2</li>
+                    <li>หน้า login ซ่อนบัญชีทดลองไว้ก่อน กดปุ่มลืมรหัสผ่านเพื่อแสดงอีเมลและรหัสของแต่ละบัญชีให้กดเข้าได้ทันที</li>
+                    <li>มีหน้าโปรไฟล์สำหรับตั้งชื่อผู้มอบหมายของครู และชื่อผู้ส่งรายงานของนักศึกษา</li>
+                    <li>แสดงชื่อผู้ใช้และบทบาทที่มุมบนของหน้าเมื่อเข้าสู่ระบบแล้ว</li>
+                    <li>มีปุ่มออกจากระบบเพื่อกลับไปหน้าเข้าสู่ระบบ</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h4>สิทธิ์ของผู้ใช้</h4>
+                  <ul>
+                    <li>ครูแก้ข้อมูลตั้งค่าเวร ตารางผู้รับผิดชอบ ผลตรวจ และหมายเหตุครูได้</li>
+                    <li>นักศึกษาดูตาราง ค้นหา และส่งรายงานด้วยชื่อจากโปรไฟล์กับไฟล์แนบได้เฉพาะแถวที่เป็นห้องประจำตัวของตัวเอง</li>
+                    <li>ถ้าเป็นนักศึกษา ช่องแก้ไขเวรหลักจะถูกปิด และช่องรายงานนักเรียนของห้องอื่นจะขึ้นข้อความแจ้งว่าให้ส่งได้เฉพาะห้องของตัวเอง</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h4>แก้ตรงไหน</h4>
+                  <ul>
+                    <li><code>app.js</code>: แก้บัญชีทดลองที่ <code>demoUsers</code></li>
+                    <li><code>app.js</code>: แก้ห้องประจำตัวนักศึกษาและกฎส่งรายงานที่ <code>getStudentAssignedRoom()</code>, <code>canSubmitReportForItem()</code>, และ <code>getReportRoomRestrictionMessage()</code></li>
+                    <li><code>app.js</code>: แก้การตรวจอีเมลและรหัสที่ <code>authenticate()</code></li>
+                    <li><code>app.js</code>: แก้การจำสถานะล็อกอินที่ <code>loadSession()</code> และ <code>saveSession()</code></li>
+                    <li><code>app.js</code>: แก้ข้อมูลโปรไฟล์และผู้มอบหมายที่ <code>getProfileByEmail()</code>, <code>saveCurrentProfile()</code>, <code>getAssignmentStamp()</code></li>
+                    <li><code>app.js</code>: แก้เงื่อนไขว่าใครแก้ได้ที่ <code>canEdit()</code></li>
+                    <li><code>index.html</code>: แก้ช่องล็อกอินที่ <code>#loginScreen</code>, <code>#loginForm</code>, <code>#emailInput</code>, <code>#passwordInput</code>, <code>#forgotPasswordButton</code>, และ <code>#demoAccounts</code></li>
+                    <li><code>index.html</code>: แก้หน้าโปรไฟล์ที่ <code>#profileView</code>, <code>#profileForm</code>, <code>#profileNameInput</code></li>
+                    <li><code>styles.css</code>: แก้หน้าตาล็อกอินที่ <code>.login-screen</code>, <code>.login-card</code>, <code>.demo-account</code></li>
+                  </ul>
+                </section>
+              </div>
+            </article>
+
+            <article class="system-summary-card">
+              <div class="system-card-heading">
+                <span class="system-step">ส่วนที่ 2</span>
+                <div>
+                  <h3>ระบบจัดเวร</h3>
+                  <p>ใช้ตั้งค่าห้อง พื้นที่ วันที่เริ่มต้น และสร้างตารางหมุนเวรอัตโนมัติ</p>
+                </div>
+              </div>
+
+              <div class="system-detail-grid">
+                <section>
+                  <h4>มีอะไรบ้าง</h4>
+                  <ul>
+                    <li>รายชื่อห้องเริ่มต้นคือ <code>ปวช.1</code>, <code>ปวช.2</code>, <code>ปวช.3</code>, <code>ปวส.1</code>, <code>ปวส.2</code></li>
+                    <li>พื้นที่ทำความสะอาดเริ่มต้นคือ ห้องโถง, ลานหน้าแผนก, ห้องโถงชั้น3, ห้องน้ำชาย - หญิงชั้น1, ห้อง Web Design, ห้องIT1, ห้องIT2, ห้องIT3 และห้องIT4</li>
+                    <li>เลือกวันเริ่มต้นและจำนวนสัปดาห์สูงสุด 18 สัปดาห์ได้</li>
+                    <li>กดสร้างตารางแล้วระบบจะกระจายห้องให้รับผิดชอบตามวันและพื้นที่</li>
+                    <li>หนึ่งวันมีหนึ่งแถวต่อหนึ่งห้อง ถ้าพื้นที่มากกว่าจำนวนห้อง ห้องเดิมจะรับหลายจุดในแถวเดียวแทนการสร้างห้องซ้ำ</li>
+                    <li>ตารางเดิมจะพยายามเก็บผลตรวจ หมายเหตุครู ผู้ส่งรายงาน และไฟล์รายงานไว้เมื่อสร้างตารางใหม่</li>
+                    <li>ผลตรวจในตารางมี <code>รอรายงาน</code>, <code>รอตรวจ</code>, <code>สะอาด</code>, <code>ไม่สะอาด</code>, และ <code>ไม่เรียบร้อย</code></li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h4>ครูแก้อะไรได้</h4>
+                  <ul>
+                    <li>แก้รายการห้องในช่องตั้งค่าเวรได้ โดยใส่หนึ่งรายการต่อหนึ่งบรรทัด</li>
+                    <li>แก้รายการพื้นที่หรือห้องที่ต้องทำเวรได้ โดยใส่หนึ่งรายการต่อหนึ่งบรรทัด</li>
+                    <li>แก้วันที่เริ่มต้นและจำนวนสัปดาห์สูงสุด 18 สัปดาห์ได้</li>
+                    <li>เปลี่ยนห้องผู้รับผิดชอบในแต่ละแถวของตารางได้หลังสร้างตารางแล้ว และเลือกเป็นว่างได้</li>
+                    <li>ครูเลือกผลตรวจของแต่ละแถวได้ เช่น สะอาด ไม่สะอาด หรือไม่เรียบร้อย พร้อมพิมพ์หมายเหตุครู</li>
+                    <li>ล้างข้อมูลทั้งหมดเพื่อกลับค่าเริ่มต้นได้ด้วยปุ่มล้างข้อมูล</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h4>แก้ตรงไหน</h4>
+                  <ul>
+                    <li><code>app.js</code>: แก้รายชื่อห้องเริ่มต้นที่ <code>defaultPeople</code></li>
+                    <li><code>app.js</code>: แก้พื้นที่ทำความสะอาดเริ่มต้นที่ <code>defaultAreas</code></li>
+                    <li><code>app.js</code>: แก้ค่าเริ่มต้นของระบบที่ <code>getDefaultState()</code></li>
+                    <li><code>app.js</code>: แก้กติกาสร้างตารางที่ <code>buildSchedule()</code></li>
+                    <li><code>app.js</code>: แก้การอ่านค่าจากฟอร์มที่ <code>readConfigFromForm()</code> และตรวจข้อมูลที่ <code>validateConfig()</code></li>
+                    <li><code>index.html</code>: แก้ฟอร์มตั้งค่าเวรที่ <code>#settingsForm</code>, <code>#peopleInput</code>, <code>#areasInput</code>, <code>#startDateInput</code>, <code>#weeksInput</code></li>
+                    <li><code>styles.css</code>: แก้หน้าตาส่วนตั้งค่าเวรที่ <code>.settings-panel</code> และ <code>.settings-form</code></li>
+                  </ul>
+                </section>
+              </div>
+            </article>
+
+            <article class="system-summary-card">
+              <div class="system-card-heading">
+                <span class="system-step">ส่วนที่ 3</span>
+                <div>
+                  <h3>ระบบดูตารางและส่งออก</h3>
+                  <p>ใช้ดูตารางเวร ค้นหา ติดตามงาน และนำข้อมูลออกไปใช้งานต่อ</p>
+                </div>
+              </div>
+
+              <div class="system-detail-grid">
+                <section>
+                  <h4>มีอะไรบ้าง</h4>
+                  <ul>
+                    <li>ตารางแสดงวันที่ วัน พื้นที่ ห้องผู้รับผิดชอบ รายงานนักเรียน ผู้มอบหมาย ผลตรวจ และหมายเหตุครู</li>
+                    <li>ช่องค้นหาใช้ค้นจากวันที่ วัน สัปดาห์ พื้นที่ ห้องผู้รับผิดชอบ ผู้มอบหมาย ผู้ส่งรายงาน ชื่อไฟล์ ผลตรวจ หรือหมายเหตุครูได้ และรับคำเกริ่นแบบพิมพ์ติดกัน เช่น <code>ค้นหาปวส.1</code> หรือ <code>ชื่อครูอรทัย</code></li>
+                    <li>ถ้าคำค้นตรงกับชื่อห้อง เช่น <code>ปวส.1</code> ระบบจะกรองเฉพาะแถวของห้องนั้นก่อน</li>
+                    <li>ค้นด้วยชื่อครูหรือคำว่า <code>ครู</code> เพื่อดูแถวที่มีครูคนนั้นเป็นผู้มอบหมายได้</li>
+                    <li>ถ้าพื้นที่ซ้ำกับห้องอื่นในวันเดียวกัน ระบบจะแสดงคำเตือนใต้ช่องพื้นที่</li>
+                    <li>ตัวเลือกสัปดาห์ที่ดูและวันที่ดูช่วยกรองตาราง เช่น เลือกสัปดาห์ที่ 3 วันจันทร์</li>
+                    <li>ตัวเลือกซ่อนงานที่สะอาดแล้วช่วยให้ดูเฉพาะงานที่ยังต้องรายงานหรือต้องตรวจต่อ</li>
+                    <li>ส่วนภาระงานรายห้องบอกว่าแต่ละห้องได้รับเวรกี่รายการ</li>
+                    <li>ปุ่มลูกศรเล็กมุมขวาล่างใช้เปิดปุ่มเข้าหน้าสรุประบบนี้</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h4>ครูและนักศึกษาต่างกันอย่างไร</h4>
+                  <ul>
+                    <li>ครูกดช่องพื้นที่แล้วติ๊กได้หลายจุดในแถวเดียว และเปลี่ยนผู้รับผิดชอบได้จากช่องเลือกห้อง โดยวันเดียวกันเลือกห้องซ้ำไม่ได้</li>
+                    <li>เมื่อครูแก้ไขแถว ระบบจะบันทึกครูคนนั้นเป็นผู้มอบหมายล่าสุดของแถวนั้น</li>
+                    <li>นักศึกษาเป็นคนเลือกไฟล์ในช่องรายงานนักเรียนของห้องตัวเอง ลบไฟล์รอส่งได้ และต้องกดส่งรายงานก่อน ครูจึงเห็นไฟล์เพื่อตรวจ</li>
+                    <li>กดปุ่มดูรายละเอียดในช่องรายงานเพื่อเปิดไฟล์รายงาน สถานะตรวจ และหมายเหตุครูของแถวนั้น แล้วกดส่งผลตรวจก่อนข้อมูลจึงอัปเดต</li>
+                    <li>เมื่อส่งรายงานแล้ว ระบบใช้ชื่อจากโปรไฟล์ของนักศึกษาที่ส่ง เปลี่ยนผลตรวจเป็นรอตรวจ และมีปุ่มแก้ไขรายงานเพื่อย้ายไฟล์กลับไปแก้หรือลบก่อนส่งใหม่</li>
+                    <li>ครูเปิดดูไฟล์รายงาน แล้วเลือกผลตรวจเป็น สะอาด ไม่สะอาด หรือไม่เรียบร้อย พร้อมพิมพ์หมายเหตุครูได้</li>
+                    <li>ทั้งครูและนักศึกษากลับไปหน้าตารางเวรจากหน้าสรุปได้</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h4>แก้ตรงไหน</h4>
+                  <ul>
+                    <li><code>app.js</code>: แก้การวาดตารางที่ <code>renderScheduleTable()</code></li>
+                    <li><code>app.js</code>: แก้การอัปเดตข้อมูลแต่ละแถวที่ <code>updateScheduleItem()</code></li>
+                    <li><code>app.js</code>: แก้การแสดงผู้มอบหมายที่ <code>renderAssignerContent()</code> และ <code>getAssignerProfile()</code></li>
+                    <li><code>app.js</code>: แก้ช่องรายงานนักเรียนที่ <code>renderStudentReportContent()</code>, <code>createReportFileData()</code>, <code>addScheduleReportDraftFiles()</code>, <code>submitScheduleReport()</code>, <code>editScheduleSubmittedReport()</code>, <code>removeScheduleReportDraftFile()</code>, และ <code>removeScheduleReportFile()</code></li>
+                    <li><code>app.js</code>: แก้ตัวเลือกผลตรวจที่ <code>statusOptions</code> และ <code>renderStatusControl()</code></li>
+                    <li><code>app.js</code>: แก้ระบบค้นหา เลือกสัปดาห์ เลือกวัน และซ่อนงานเสร็จที่ <code>getFilteredSchedule()</code>, <code>buildSearchQuery()</code>, <code>itemMatchesSearchQuery()</code>, และ <code>renderViewFilterOptions()</code></li>
+                    <li><code>app.js</code>: แก้ภาระงานรายห้องที่ <code>renderWorkload()</code></li>
+                    <li><code>app.js</code>: แก้การเปิดหน้าสรุปที่ <code>setActiveView()</code> และ <code>toggleSummaryLauncher()</code></li>
+                    <li><code>index.html</code>: แก้ตารางและตัวกรองที่ <code>#scheduleBody</code>, <code>#weekFilterSelect</code>, <code>#dayFilterSelect</code>, <code>#searchInput</code>, <code>#hideDoneInput</code></li>
+                    <li><code>index.html</code>: แก้หน้าสรุปนี้ที่ <code>#summaryView</code>, <code>#summaryToggleButton</code>, <code>#openSummaryButton</code></li>
+                    <li><code>styles.css</code>: แก้หน้าตาตารางและหน้าต่างรายงานที่ <code>.schedule-panel</code>, <code>.table-wrap</code>, <code>.report-cell</code>, <code>.report-detail-dialog</code>, <code>.status-select</code>, <code>.status-badge</code>, และ <code>.note-input</code></li>
+                    <li><code>styles.css</code>: แก้หน้าตาปุ่มซ่อนหน้าสรุปที่ <code>.summary-launcher</code>, <code>.summary-arrow-button</code>, <code>.summary-action-button</code></li>
+                  </ul>
+                </section>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <div class="summary-launcher" id="summaryLauncher">
+        <button
+          class="summary-arrow-button"
+          id="summaryToggleButton"
+          type="button"
+          aria-label="เปิดปุ่มหน้าสรุป"
+          aria-expanded="false"
+        >
+          ‹
+        </button>
+        <button class="summary-action-button" id="openSummaryButton" type="button" hidden>หน้าสรุป</button>
+      </div>
+
+      <dialog class="report-detail-dialog" id="reportDetailDialog" aria-labelledby="reportDetailTitle">
+        <div class="report-detail-panel">
+          <header class="report-detail-header">
+            <div>
+              <span class="report-detail-kicker">รายงานนักเรียน</span>
+              <h2 id="reportDetailTitle">รายละเอียดรายงาน</h2>
+              <p class="report-detail-meta" id="reportDetailMeta">-</p>
+            </div>
+            <button class="report-detail-close" id="reportDetailCloseButton" type="button" aria-label="ปิดรายละเอียด">×</button>
+          </header>
+
+          <div class="report-detail-body" id="reportDetailBody"></div>
+          <p class="report-detail-feedback" id="reportDetailFeedback" role="status"></p>
+
+          <footer class="report-detail-footer">
+            <button class="button primary" id="reportDetailSaveButton" type="button">ส่งผลตรวจ</button>
+            <button class="button secondary" id="reportDetailDoneButton" type="button">ปิด</button>
+          </footer>
+        </div>
+      </dialog>
+    </div>
+
+    <script src="app.js?v=20260723-27"></script>
+  </body>
+</html>
